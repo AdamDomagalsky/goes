@@ -1,17 +1,20 @@
-# łukasz Bank
+# Bank Service (Go)
 
-## Database
+> Historical learning/reference project (2022–2023), archived as read-only.
 
-Database is design using [dbdiagram.io](https://dbdiagram.io/) tools
+Backend banking service built in Go featuring:
+- **API layer:** gRPC server, gRPC-Gateway HTTP proxy, Gin REST endpoints, and Swagger UI
+- **Data layer:** PostgreSQL with `sqlc` type-safe queries, ACID transfers, and SQL migrations
+- **Auth:** JWT and Paseto access/refresh token sessions
+- **Tooling:** Docker multi-stage build, Docker Compose, Makefile automation, and GitHub Actions CI
 
-### Database schema
+## Database Schema
 
-![Title](bank/db/bank.png)
+Designed with [dbdiagram.io](https://dbdiagram.io/) ([schema docs](https://dbdocs.io/AdamDomagalsky/Bank)):
 
-Detailed database documentation can be found:
- [https://dbdocs.io/AdamDomagalsky/Bank](https://dbdocs.io/AdamDomagalsky/Bank)
+![Database schema](bank/db/bank.png)
 
-## login and session handling
+## Login and Session Handling
 
 ```mermaid
 sequenceDiagram
@@ -22,6 +25,6 @@ end
 
 alt 2. Refresh token
     Consumer->>+API: POST /tokens/renew_access {refresh_token}
-        API->>-Consumer: 200 OK {access_token}
+    API->>-Consumer: 200 OK {access_token}
 end
 ```
